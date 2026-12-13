@@ -1,0 +1,11 @@
+node_modules/
+dist/
+releases/
+screenshots/
+.cloud-attachments/
+.freebuff/
+*.log
+.DS_Store
+
+__pycache__/
+*.pyc

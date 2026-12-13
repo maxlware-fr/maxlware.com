@@ -1,0 +1,423 @@
+# Maxlware XVZ — Fiche de route
+
+| Champ | Valeur |
+| --- | --- |
+| Projet | Maxlware XVZ |
+| Version | 1.0.0 |
+| Build | AA5 |
+| Canal | production (test et beta disponibles) |
+| Stack | React + Vite + JavaScript, React Router |
+| Police | Syne (auto-hébergée), icônes Papicons |
+| Footer | texte Syne avec trois vrais liens |
+| Statut | Livré — build AA5, médias à fournir |
+| Pages | `/`, `/projects`, `/legal`, `/legal/:slug` |
+| Date du plan | 12/12/2026 |
+
+---
+
+## Révisions — build AA2 (13/12/2026)
+
+- **Thème** : mode sombre `#121212`, bascule dans le header et le menu mobile, choix mémorisé, défaut = réglage du système. Le mode clair reste la référence.
+- **Héro** : vidéo sur toute la largeur. Bandeau de projets vertical superposé à droite, sans fond, texte blanc. Le dégradé bleu sert de fond tant que la vidéo n'est pas lue.
+- **Sections** : numéros retirés.
+- **Expériences** : format de la capture — logo carré, intitulé, entreprise et lieu, dates, description. Logos dc2scale et Papillon recadrés depuis la capture.
+- **Compétences** : même format que les expériences, en plus petit.
+- **Navigation** : transition de page (fondu + montée de 14 px).
+- **Sélection** : bleu translucide, jamais opaque.
+- **Images** : fondu à l’affichage, fonds de remplacement neutres.
+- **Build** : AA2.
+
+---
+
+## Révisions — build AA3 (13/12/2026)
+
+- **Hej!** : soulignement complet au survol ou au focus, avec une note « Hej = Bonjour en suédois » et un lien vers IKEA qui s’ouvre dans un nouvel onglet.
+- **Logo du header** : copie `https://maxlware.com` au clic, sans changer de page.
+- **Icônes** : Accueil, Projets et Légal ont une icône Papicons dans le header et le menu mobile.
+- **Notifications** : un toast en bas à droite confirme la copie du lien du site et du pseudo Discord.
+- **Licences** : Vince Linise ajouté en MIT dans le tableau des librairies et ressources.
+- **Build** : AA3.
+
+---
+
+## Révisions — build AA4 (13/12/2026)
+
+- **Logo** : seul le symbole copie le lien ; « Maxlware » renvoie à l’accueil. Le symbole est plus grand et grossit au survol.
+- **Note « Hej »** : centrée au-dessus du titre, avec une icône info, une carte blanche en clair et noire en sombre, plus étroite et plus haute.
+- **Images** : correction des images en cache qui restaient invisibles après un changement de page.
+- **Expérience pro** : OVHcloud (Croix, février 2025) remplace dc2scale et Papillon.
+- **ÉcoleDirecte Plus** : rôle « Application scolaire ».
+- **Build** : AA4.
+
+---
+
+## Révisions — build AA5 (13/12/2026)
+
+- **Note « Hej »** : le lien « En savoir plus » est à côté du texte sur ordinateur ; la carte reste empilée sur mobile.
+- **Release** : `scripts/release.py` (ou `npm run release`) demande la version, incrémente le build, build le site et crée un zip dans `releases/`.
+- **Licences** : `@vitejs/plugin-react` ajouté au tableau des librairies.
+- **Build** : AA5.
+
+---
+
+## 1. Objectif
+
+Refaire le portfolio de zéro : nouvelle direction artistique, nouveau design, nouvelles images.
+Deux priorités : les projets et les compétences.
+
+Le site a un **mode clair** et un **mode sombre** `#121212`, il est **responsive**, utilisable sur ordinateur, tablette et téléphone.
+Tout le texte utilise **Syne** : titres, sous-titres, gras, italique, texte courant.
+Les icônes viennent de **Papicons** (icons.papillon.bzh).
+
+---
+
+## 2. Technique
+
+**React + Vite + JavaScript, avec React Router. Validé.**
+
+1. **Papicons est une librairie React** (`@getpapillon/papicons`, version 0.2.4). Les icônes restent nettes et colorables. Aucun PNG n'est distribué.
+2. **Routes** : React Router gère `/projects` et `/legal/:slug` sans rechargement.
+3. **Contenu centralisé** dans `src/data/`.
+
+Points d'installation à prévoir :
+
+- Papicons déclare `react-native` et `react-native-svg` en dépendances. Sur un projet web, l'installation utilise `npm install --legacy-peer-deps` si npm refuse les pairs. Le rendu web est du React + SVG standard, sans React Native.
+- Si l'installation reste fragile, je copie uniquement les icônes SVG utilisées depuis le dépôt MIT Papicons. Les icônes restent des composants, jamais des fichiers image.
+- Le dépôt du site reçoit un fichier `LICENSE` (MIT, © 2026 Maxlware) pour que les liens « Open Source » et « MIT » du footer pointent vers un fichier réel.
+- Hébergement non choisi. Aucune publication sans ta demande.
+
+Contraintes respectées :
+
+- Toutes les **images** du site sont des **PNG** : logo, logotype, bannières, logos d'entreprise, algorigramme.
+- Les **icônes Papicons** sont des composants, pas des fichiers image.
+- Je ne compose aucune image nouvelle. Je peux recadrer, redimensionner ou inverser un fichier que tu fournis.
+
+---
+
+## 3. Direction artistique
+
+### 3.1 Palette (mode clair)
+
+| Rôle | Couleur | Usage |
+| --- | --- | --- |
+| Fond | `#F6F5F2` | Fond général, papier chaud |
+| Surface | `#FFFFFF` | Cartes, header, panneaux |
+| Encre | `#161616` | Texte, logo, boutons |
+| Encre douce | `#6B6B6B` | Texte secondaire, dates |
+| Trait | `#E4E2DC` | Bordures, séparateurs |
+| Accent | `#2B3BFF` | Surlignage de « Hej! », liens actifs, focus |
+
+L'encre `#161616` vient du logo fourni. Contraste texte/fond supérieur à 7:1.
+
+### 3.2 Typographie — Syne
+
+| Style | Taille (desktop → mobile) | Graisse | Détail |
+| --- | --- | --- | --- |
+| Titre héro « Hej! » | 160 px → 72 px | 800 | Interlettrage -0.03em |
+| H1 de page | 64 px → 40 px | 800 | — |
+| H2 de section | 40 px → 28 px | 700 | — |
+| H3 (projet, document) | 24 px → 20 px | 700 | — |
+| Sous-titre / chapô | 20 px → 18 px | 500 | Interligne 1.5 |
+| Texte courant | 17 px → 16 px | 400 | Interligne 1.6, 65 à 75 caractères par ligne |
+| Petit texte, date, badge | 14 px → 13 px | 500 | — |
+| Gras | — | 700 | Mots clés |
+
+- Police auto-hébergée : un seul fichier WOFF2 latin (`public/fonts/syne-latin.woff2`), graisses 400 à 800, `font-display: swap`. La licence OFL est dans `public/fonts/Syne-LICENSE.txt`. Repli : `system-ui, sans-serif`.
+- **Italique** : Syne n'a pas de vraie italique. J'utilise une oblique synthétique légère (`font-synthesis: oblique 10deg`), seulement pour de courtes mentions. Dis-moi si tu préfères éviter l'italique et utiliser le gras à la place.
+
+### 3.3 Grille, formes, ombres
+
+- Contenu : 1200 px maximum. Marges : 24 px mobile, 48 px tablette, 64 px desktop.
+- Grille 12 colonnes, gouttière 24 px.
+- Rayons : 24 px grands blocs, 16 px cartes, 999 px pastilles et lien actif.
+- Bordures 1 px « Trait ». Ombres légères `0 8px 30px rgba(22,22,22,.06)`.
+- Boutons : fond encre + texte blanc, ou contour encre. Hauteur 44 px minimum.
+
+### 3.4 Mouvement
+
+- « Hej! » : fondu avec montée de 12 px, 500 ms, puis **surlignage animé** (trait d'accent balayé de gauche à droite, 700 ms).
+- Bandeau de projets : défilement continu, 40 s par boucle, liste dupliquée, pause au survol. Vertical sur desktop, horizontal sur mobile.
+- Sections : apparition 12 px, une fois par section.
+- `prefers-reduced-motion` : animations coupées, contenu lisible.
+
+### 3.5 Composants
+
+Header, Footer, Hero, ProjectMarquee, SectionHeading, SkillItem, ExperienceCard, ContactBand, LegalRow, LegalArticle, SkipLink.
+
+---
+
+## 4. Header (identique sur toutes les pages)
+
+- Fixe en haut, 72 px, fond blanc à 80 % + flou, bordure basse.
+- À gauche : **symbole du logo** (PNG fourni, recadré de ses marges transparentes), puis **logotype Maxlware** (PNG blanc inversé en `#161616`).
+- À droite : `Accueil`, `Projets`, `Légal`.
+- Page active : pastille arrondie avec contour encre et `aria-current="page"`.
+- Mobile (≤ 768 px) : bouton Papicons `menu`, panneau plein écran, fermeture par `cross`, touche Échap et clic sur un lien.
+- Lien d'évitement « Aller au contenu ».
+
+---
+
+## 5. Accueil `/`
+
+### 5.1 Héro
+
+- Deux colonnes sur ordinateur : **60 % de la largeur pour la vidéo, 40 % pour le bandeau de projets**. Hauteur visée : 70 à 75 % de la hauteur d'écran pour l'ensemble.
+  Cette interprétation de « 60 % de l'écran » est à confirmer. Si tu voulais 60 % de la **hauteur** d'écran, le bandeau passe sous la vidéo.
+- Colonne gauche : vidéo en boucle, sans son, lecture automatique, `playsinline`, coins 24 px, 16:9, voile léger pour la lisibilité.
+  - Au centre : « **Hej!** », fondu puis surlignage animé.
+  - En dessous : **3 logos d'entreprise** à l'horizontale (MoeWorth Studios, ÉcoleDirecte Plus, EletrixCloud), sur une plaque claire translucide.
+  - Si la lecture auto est bloquée : image poster, aucun trou visuel.
+- Colonne droite : **bandeau vertical des projets** qui monte de bas en haut, cartes 16:9 avec nom du projet, fondu en haut et en bas.
+- Tablette : une colonne, vidéo pleine largeur, logos dessous, bandeau en dessous.
+- Mobile : vidéo pleine largeur, logos en ligne avec repli, bandeau en défilement horizontal (hauteur 140 à 180 px). Rien n'est masqué.
+
+### 5.2 « Qui suis-je ? »
+
+- Titre de section à gauche (sticky sur desktop), texte de l'annexe 1.1 à droite, en 4 paragraphes.
+- Aucune statistique inventée.
+
+### 5.3 Compétences
+
+Deux groupes : « Développement » et « Autres compétences ».
+Une ligne par compétence : icône Papicons dans un carré arrondi, nom en Syne 700, description de l'annexe 1.2.
+
+| Compétence | Icône Papicons |
+| --- | --- |
+| HTML & CSS | `code` |
+| JavaScript | `bolt` |
+| Python | `gears` |
+| Node.js | `globe` |
+| React Native & Expo | `apple` |
+| Git & GitHub | `folder` |
+| Hébergement & Infrastructure | `wifi` |
+| UI/UX Design | `palette` |
+
+Survol : barre d'accent à gauche et fond blanc. Mobile : une colonne.
+
+### 5.4 Expériences
+
+Le brief demande une séparation **professionnelle / non professionnelle**. Proposition de classement, à confirmer :
+
+| Groupe affiché | Entrée | Badge |
+| --- | --- | --- |
+| Expérience professionnelle | MoeWorth Studios | Studio indépendant |
+| Expérience non professionnelle | ÉcoleDirecte Plus | Projet indépendant |
+| Expérience non professionnelle | EletrixCloud | Projet indépendant |
+
+- Contenu de l'annexe 1.3 : nom, sous-titre, description.
+- Deux sous-titres de section. Frise verticale avec pastilles sur desktop, cartes empilées sur mobile.
+
+### 5.5 Bandeau de contact
+
+- Bloc clair pleine largeur : surface blanche, bordure encre, coins 24 px. Aucun bloc sombre, le site reste clair.
+- Titre « Une idée, un projet, une question ? » et une phrase courte.
+- Trois liens : GitHub, Discord, Mail (annexe 1.4), icônes Papicons `link`, `text-bubble`, `mail`, ou PNG de marque si tu les fournis.
+- « Gtihub » corrigé en « GitHub ».
+
+---
+
+## 6. Footer
+
+- Texte Syne, 13 à 14 px, centré.
+- Phrase : « Ce projet a été développé par Maxlware. Ce projet est Open Source sous la licence MIT ».
+- Trois vrais liens dans la phrase :
+  - « Maxlware » → `/`
+  - « Open Source » → dépôt GitHub du projet
+  - « MIT » → fichier `LICENSE` du dépôt
+- J'ai corrigé « à été » en « a été » et « license » en « licence ». Si tu veux la phrase exacte d'origine, dis-le.
+- Aucune image, aucune mention de build : le footer reste le texte demandé.
+
+---
+
+## 7. Projets `/projects`
+
+- H1 « Projets » et une phrase d'introduction.
+- Liste verticale, une ligne par projet : bannière PNG à gauche (16:9, environ 280 × 158 px, coins 16 px), nom, année en pastille, **description de 5 lignes** à droite.
+- Tri du plus récent au plus ancien. Mobile : bannière pleine largeur au-dessus du texte.
+- Projets : LexiARC, maxlware.com, Zyntra.
+- **Descriptions** : l'annexe 1.5 donne une ligne par projet. J'écris les 5 lignes de chaque description, puis tu valides ou corriges. Je n'invente aucune fonctionnalité.
+- **Années** : encore manquantes. Sans réponse au moment du build, la pastille affiche « Année à confirmer ».
+- Aucun lien externe pour l'instant, car tu n'en as pas fourni.
+
+---
+
+## 8. Légal `/legal`
+
+- H1 « Informations légales » et une phrase d'introduction.
+- Liste : **titre à gauche, date de dernière modification à droite**, icône `chevron-right`. Ligne cliquable, survol avec accent.
+- Clic → `/legal/:slug` : lien retour, titre, date, texte. Largeur de lecture 760 px.
+
+| Document | Route | Contenu |
+| --- | --- | --- |
+| Version du site | `/legal/version` | Maxlware XVZ, version 1.0.0, build AA5, tableau des canaux (production / test / beta) avec le canal actif |
+| Licence du site et des librairies | `/legal/licence` | Site sous MIT + tableau des librairies (React, React Router, Vite, Papicons, Syne) avec licence et lien |
+| Conditions d'utilisation | `/legal/conditions` | Objet, accès, propriété intellectuelle, liens externes, responsabilité, droit applicable |
+| Politique de confidentialité | `/legal/confidentialite` | Aucun cookie, aucun formulaire, aucune mesure d'audience. Journaux de l'hébergeur mentionnés de façon neutre, l'hébergement n'est pas choisi. Droits RGPD et contact |
+| Utilisation de l'intelligence artificielle | `/legal/ia` | Le code et certains textes ont été préparés avec l'aide d'outils d'IA, puis relus et validés par Maxlware. Aucun visuel généré par IA. À valider |
+| Algorigramme du site | `/legal/algorigramme` | PNG fourni par toi, plus une liste textuelle équivalente |
+
+- **Dates** : stockées dans `src/data/legal.js` au format JJ/MM/AAAA. Valeur initiale : date de livraison (12/12/2026). Chaque révision met à jour la date.
+- **Algorigramme** : PNG affiché dans un cadre blanc, largeur maximale, défilement horizontal sur mobile. Liste ordonnée équivalente pour les lecteurs d'écran. Tant que le fichier manque, un cadre neutre affiche le nom attendu.
+- Les textes sont rédigés par moi, puis relus par toi.
+
+---
+
+## 9. Contenus et données
+
+| Fichier | Contenu |
+| --- | --- |
+| `src/data/site.js` | Nom, version, build, canal, URL du dépôt, mail, Discord |
+| `src/data/projects.js` | Nom, année, description (5 lignes), bannière |
+| `src/data/skills.js` | Groupe, nom, description, icône Papicons |
+| `src/data/experiences.js` | Groupe professionnel ou non, nom, sous-titre, description |
+| `src/data/legal.js` | Titre, route, date, blocs de texte, tableaux |
+
+Textes de l'annexe 1.1 à 1.4 repris mot pour mot, sauf corrections d'orthographe signalées.
+Annexe 1.5 : descriptions de 5 lignes rédigées par moi, à valider.
+
+---
+
+## 10. Version, build, canaux
+
+- Version : **1.0.0**, affichée sur `/legal/version`.
+- Build : **AA5**. Chaque modification incrémente : AA6, … AA9, AB1.
+- Canaux : `production`, `test`, `beta`. Le site public sera `production`. Le canal actif est défini dans `site.js` et affiché en pastille.
+- Attribut `data-build="AA5"` sur la racine du document.
+
+---
+
+## 11. Images et médias
+
+Détail complet dans `IMAGES-A-FOURNIR.txt`.
+
+- **PNG uniquement** pour les images. Pas de SVG, JPG ni WebP.
+- 2000 px de large maximum. Poids conseillé : 1,5 Mo par image, 500 Ko après optimisation. Je redimensionne les fichiers trop lourds, toujours en PNG.
+- Vidéo : MP4 H.264, 10 à 15 s, sans son, 8 Mo maximum.
+
+Fournis : symbole du logo (1000 × 1308, transparent), logotype Maxlware (1600 × 300, blanc, inversé en noir) et favicon.
+Attendus : vidéo, 3 logos d'entreprise, 3 bannières, algorigramme PNG.
+Aucun poster à fournir : un dégradé s'affiche avant le chargement de la vidéo. Les animations sont coupées si `prefers-reduced-motion` est actif.
+
+---
+
+## 12. Responsive
+
+- Points de rupture : 480, 768, 1024, 1280, 1440 px.
+- Test prévu : 360, 390, 768, 1024, 1440, 1920 px.
+- Aucun défilement horizontal. Images fluides avec `width` et `height` déclarés.
+- Tailles de texte fluides avec `clamp()`. Zones tactiles de 44 px minimum.
+- Menu mobile fermable au clavier. Vidéo et bandeau allégés sur mobile.
+
+## 13. Accessibilité
+
+- Structure sémantique : `header`, `nav`, `main`, `section`, `footer`.
+- Un seul `h1` par page, hiérarchie de titres correcte.
+- `alt` sur chaque image utile, vide sur les images décoratives.
+- Lien d'évitement, focus visible 2 px en accent, navigation clavier complète.
+- Contraste minimum 4,5:1. Animations désactivables.
+- Algorigramme : texte alternatif et liste équivalente.
+
+## 14. Performance
+
+- Images en `loading="lazy"` sauf le héro, versions légères en PNG.
+- Vidéo avec `preload="metadata"` et poster.
+- Une seule fonte variable, sous-ensemble latin, `font-display: swap`.
+- Objectif : chargement utile sous 2 s sur une connexion correcte.
+
+## 15. Référencement
+
+- `lang="fr"`, titre et description uniques par page.
+- Titres : `Accueil — Maxlware XVZ`, `Projets — Maxlware XVZ`, `Informations légales — Maxlware XVZ`.
+- `theme-color` clair, Open Graph. Image de partage fournie par toi (facultative).
+- Favicon : redimensionnement du logo fourni en 512 × 512, aucune création.
+
+## 16. Arborescence
+
+```
+/
+├─ index.html
+├─ package.json
+├─ vite.config.js
+├─ LICENSE
+├─ PLAN.md
+├─ IMAGES-A-FOURNIR.txt
+├─ public/
+│  ├─ images/        (tous les PNG)
+│  ├─ fonts/         (Syne latin + licence OFL)
+│  ├─ video/         (hero.mp4)
+│  └─ _redirects     (routes profondes sur hébergement statique)
+└─ src/
+   ├─ main.jsx
+   ├─ App.jsx
+   ├─ styles/        tokens.css, app.css
+   ├─ components/    Header, Footer, Hero, ProjectMarquee, SectionHeading, Skills,
+   │                 Experiences, ContactBand, LegalRow, LegalArticle, SmartImage, PageMeta
+   ├─ pages/         Home, Projects, Legal, LegalDocument
+   └─ data/          site.js, projects.js, skills.js, experiences.js, legal.js
+```
+
+Routes inconnues : redirection vers `/`.
+
+## 17. Étapes
+
+- [x] **M0 — Cadrage** : React validé, footer en texte, accent `#2B3BFF`, algorigramme en PNG, textes légaux rédigés par moi.
+- [x] **M0 bis — Feu vert** : feu vert reçu, années, dépôt GitHub et pseudo Discord fournis.
+- [ ] **Médias** : vidéo, logos d'entreprise, bannières et algorigramme encore à déposer. En attendant, le site affiche des cadres neutres avec le nom du fichier attendu.
+- [x] **M1 — Socle** : Vite + React, routes, tokens, Syne, Papicons, header, footer, LICENSE.
+- [x] **M2 — Accueil** : héro vidéo, « Hej! » animé, logos, bandeau, « Qui suis-je ? ».
+- [x] **M3 — Accueil, suite** : compétences, expériences, contact.
+- [x] **M4 — Projets** : descriptions de 5 lignes, bannières, années.
+- [x] **M5 — Légal** : liste, six documents, algorigramme PNG, page version.
+- [x] **M6 — Finitions** : accessibilité, responsive, SEO, poids des médias.
+- [x] **M7 — Livraison** : build AA5, vérifications, aperçu local.
+
+Chaque étape se termine par un build qui passe.
+
+## 18. Vérifications avant livraison
+
+1. Build de production sans erreur.
+2. Serveur de développement sur `127.0.0.1` et aperçu.
+3. Aucun débordement aux six largeurs testées.
+4. Navigation clavier sur les trois pages.
+5. Vidéo : boucle, sans son, poster si blocage.
+6. Liens du footer et de contact testés.
+7. Textes légaux relus par toi, descriptions de projets validées.
+8. Version et build cohérents sur `/legal/version`.
+
+## 19. Points d'attention
+
+1. **Algorigramme PNG** : un schéma large devient petit sur téléphone. Défilement horizontal et liste équivalente prévus.
+2. **Poids des PNG** : je réduis les fichiers trop lourds, sans changer de format.
+3. **Autoplay** : iOS en économie d'énergie bloque la lecture. Le poster extrait de la vidéo garde un rendu propre.
+4. **Papicons** : pairs React Native à contourner, sinon copie des SVG MIT nécessaires.
+5. **Syne sans italique** : oblique synthétique ou gras, à confirmer.
+6. **Logos d'entreprise** : ton accord est nécessaire pour les afficher.
+7. **Contenus manquants** : années, URL du dépôt, pseudo Discord, hébergement.
+
+## 20. Décisions et informations restantes
+
+Décisions validées :
+
+| Sujet | Choix |
+| --- | --- |
+| Stack | React + Vite + JavaScript, React Router |
+| Vidéo du héro | MP4 fourni par toi |
+| Header | Symbole + logotype inversé en noir |
+| Trois logos | MoeWorth Studios, ÉcoleDirecte Plus, EletrixCloud |
+| Textes légaux | Rédigés par moi, relus par toi |
+| Algorigramme | PNG fourni |
+| Accent | `#2B3BFF` |
+| Footer | Texte Syne, trois vrais liens |
+
+Informations reçues : années (Zyntra mai 2026, LexiARC janvier 2026, maxlware.com décembre 2025), dépôt `github.com/maxlware-fr/maxlware.com`, pseudo Discord `maxlware.com`, favicon.
+
+Points encore ouverts :
+
+1. Médias : vidéo, logos d'entreprise, bannières, algorigramme.
+2. Hébergement, pour compléter la politique de confidentialité.
+3. Le footer corrige « à été » en « a été » et « license » en « licence ». Si tu veux la phrase d'origine, dis-le.
+4. Le pseudo Discord n'est pas une URL : le site propose de le copier. Une invitation Discord serait plus directe.
+
+## 21. Hors périmètre
+
+Pas de blog, pas de formulaire, pas de base de données, pas d'administration, pas de compte, pas de cookies, pas de mesure d'audience, pas de mode sombre, pas de version anglaise, pas de déploiement sans demande.

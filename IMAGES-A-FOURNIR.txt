@@ -1,0 +1,123 @@
+MAXLWARE XVZ — FICHIERS IMAGES ET VIDÉO
+Version du document : 4 — 12/12/2026
+Le site est construit. Les fichiers absents s'affichent en cadre neutre.
+
+===========================================================
+RÈGLES GÉNÉRALES
+===========================================================
+
+1. Format : PNG uniquement. Pas de SVG, JPG, WebP ni GIF.
+2. Vidéo : MP4 (H.264).
+3. Couleur : sRGB.
+4. Fond transparent quand le visuel se pose sur le fond clair du site.
+5. Largeur : 2000 px maximum.
+6. Poids : 1,5 Mo maximum par image. Le site utilise ensuite des tailles adaptées.
+7. Nommage : minuscules, tirets, sans espace, sans accent.
+   Exemple : lexiarc.png, pas « LexiARC final (2).png ».
+8. Destination : public/images/ — vidéo : public/video/
+9. Pas de texte incrusté dans les images, sauf l'algorigramme.
+10. Envoie toujours la version la plus haute disponible.
+
+===========================================================
+DÉJÀ FOURNI — intégré
+===========================================================
+
+[OK] logo-symbole.png
+     Image 1 de ton premier message.
+     1000 x 1308 px, fond transparent, symbole noir #161616.
+     Recadré en public/images/logo-maxlware.png pour le header.
+
+[OK] logotype-maxlware.png
+     Image 2 de ton premier message (logotype « Maxlware »).
+     1600 x 300 px, texte blanc sur fond transparent.
+     Passé en noir #161616 dans public/images/wordmark-maxlware.png.
+
+[OK] favicon
+     Image 3 de ton message, marque blanche.
+     Version blanche pour le thème sombre, version noire dérivée pour le thème clair,
+     en 512 x 512 dans public/images/.
+
+Le footer n'a pas besoin d'image : il est écrit en Syne avec trois vrais liens.
+
+===========================================================
+À FOURNIR — BLOQUANT
+===========================================================
+
+[OK] 1. hero.mp4
+       Reçu le 13/12/2026 : 10,05 s, 1920 x 804, 8,4 Mo.
+       Il s'affiche sur toute la largeur du héro et tourne en boucle, sans son.
+       Aucun poster nécessaire : un dégradé s'affiche avant le chargement.
+
+[ ] 2. Les trois logos d'entreprise (sous « Hej! »)
+       - moeworth.png
+       - ecoledirecte-plus.png
+       - eletrixcloud.png
+       Taille : 600 x 200 px environ, ou carré 400 x 400 px.
+       Fond : transparent. Couleur d'origine ou noir uni.
+       Hauteur visuelle identique d'un logo à l'autre, marges comprises.
+       Confirme que tu as le droit de les afficher.
+
+[OK] 3. Bannières des projets (page /projects et bandeau du héro)
+       Reçues le 13/12/2026 : lexiarc.png, maxlware-com.png, zyntra.png.
+       Les ratios varient ; le site les recadre en 16:9.
+       Les mêmes fichiers servent au bandeau du héro.
+
+[ ] 4. algorigramme.png
+       Où : document « Algorigramme du site » dans /legal.
+       Taille : 1600 px de large minimum, 2000 px maximum. Hauteur libre.
+       Format : PNG, fond blanc ou transparent, texte noir lisible.
+       Contenu : les pages du site et les enchaînements entre elles.
+       Le schéma est lu sur téléphone : blocs et texte assez grands.
+       Une description textuelle accompagne l'image, pour l'accessibilité.
+
+===========================================================
+À FOURNIR — NON BLOQUANT
+===========================================================
+
+[ ] 5. Logos GitHub et Discord (liens de contact)
+       - github.png
+       - discord.png
+       Taille : 512 x 512 px, PNG transparent, monochrome noir #161616.
+       Facultatif : Papicons fournit des icônes génériques en attendant.
+
+[ ] 6. og-image.png
+       Où : image de partage (réseaux sociaux, messageries).
+       Taille : 1200 x 630 px, PNG.
+       Facultatif : sans elle, le site n'a pas d'aperçu personnalisé.
+
+===========================================================
+OPTIONNEL
+===========================================================
+
+[ ] 7. Images du bandeau vertical du héro
+       Si tu ne veux pas réutiliser les bannières des projets.
+       - marquee-1.png à marquee-6.png
+       Taille : 1200 x 800 px, PNG.
+       Trois images suffisent, six c'est mieux pour éviter les répétitions.
+
+[ ] 8. Portrait
+       Non demandé dans ton brief. Seulement si tu en veux un
+       dans la section « Qui suis-je ? ».
+       Taille : 1200 x 1200 px, PNG.
+
+===========================================================
+RÉCAPITULATIF
+===========================================================
+
+Intégré .................. logo, logotype, favicon, hero.mp4, 3 bannières
+Bloquant ................. 3 logos d'entreprise, algorigramme.png
+Non bloquant ............. github.png, discord.png, og-image.png
+Optionnel ................ marquee-1..6.png, portrait
+
+Sans ces fichiers, le site affiche un cadre neutre avec le nom du fichier attendu.
+Dépose le fichier au bon nom et recharge la page : il apparaît.
+
+===========================================================
+CE QUE JE NE FAIS PAS AVEC LES IMAGES
+===========================================================
+
+- Je ne crée aucune image de projet, bannière, logo d'entreprise ou algorigramme.
+- Je ne remplace pas un visuel manquant par une image inventée.
+- Je ne convertis pas en SVG. Je ne fournis pas d'icônes en PNG.
+- Je ne recadre pas une bannière sans te le dire.
+- Je n'affiche pas les logos d'entreprise sans ton accord.
