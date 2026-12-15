@@ -1,4 +1,4 @@
-const UPDATED = '12/12/2026';
+const UPDATED = '15/12/2026';
 
 export const legalDocuments = [
   {
@@ -105,7 +105,7 @@ export const legalDocuments = [
       { type: 'h2', text: 'Données collectées' },
       {
         type: 'p',
-        text: "Aucun cookie, aucune donnée personnelle et aucun outil de mesure d'audience. Il n'y a ni formulaire, ni compte, ni profil.",
+        text: "Aucun cookie, aucune donnée personnelle et aucun outil de mesure d'audience. Il n'y a ni compte ni profil. Le questionnaire de la page Freelance prépare un message dans ton navigateur : rien n'est envoyé tant que tu ne l'envoies pas toi-même.",
       },
       { type: 'h2', text: "Journaux de l'hébergeur" },
       {
@@ -195,6 +195,7 @@ export const libraries = [
   { name: 'Vite', version: '8.4.2', license: 'MIT', url: 'https://vite.dev' },
   { name: '@vitejs/plugin-react', version: '6.3.1', license: 'MIT', url: 'https://github.com/vitejs/vite-plugin-react' },
   { name: 'Papicons', version: '0.2.4', license: 'MIT', url: 'https://icons.papillon.bzh' },
+  { name: 'Leaflet', version: '1.9.4', license: 'BSD-2-Clause', url: 'https://leafletjs.com' },
   { name: 'Syne', version: 'variable', license: 'SIL Open Font License 1.1', url: 'https://fonts.google.com/specimen/Syne' },
   { name: 'Vince Linise (inspiration de structure)', version: '—', license: 'MIT', url: 'https://vincelinise.com/' },
 ];

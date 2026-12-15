@@ -4,13 +4,13 @@
 | --- | --- |
 | Projet | Maxlware XVZ |
 | Version | 1.0.0 |
-| Build | AA5 |
+| Build | AA7 |
 | Canal | production (test et beta disponibles) |
 | Stack | React + Vite + JavaScript, React Router |
 | Police | Syne (auto-hébergée), icônes Papicons |
 | Footer | texte Syne avec trois vrais liens |
-| Statut | Livré — build AA5, médias à fournir |
-| Pages | `/`, `/projects`, `/legal`, `/legal/:slug` |
+| Statut | Livré — build AA7, médias à fournir |
+| Pages | `/`, `/projects`, `/freelance`, `/status`, `/legal`, `/legal/:slug` |
 | Date du plan | 12/12/2026 |
 
 ---
@@ -57,6 +57,17 @@
 - **Release** : `scripts/release.py` (ou `npm run release`) demande la version, incrémente le build, build le site et crée un zip dans `releases/`.
 - **Licences** : `@vitejs/plugin-react` ajouté au tableau des librairies.
 - **Build** : AA5.
+
+---
+
+## Révisions — build AA7 (15/12/2026)
+
+- **Accueil mobile** : le carrousel de projets passe sous « Hej! » et sous les logos partenaires, en défilement horizontal.
+- **Freelance** : nouvelle page `/freelance` — projets, méthode de conception, livraisons, prix sur devis, points importants et questionnaire qui prépare un message à copier ou à ouvrir par mail.
+- **Statuts** : nouvelle page `/status` — carte OpenStreetMap interactive (Leaflet) en pleine largeur avec Gravelines (GRV) et Paris (CDG), serveurs avec leurs Eggs dépliables, service maxlware.com et légende des cinq états. Données de synthèse, sans historique.
+- **Navigation** : Freelance et Statuts ajoutés entre Projets et Légal.
+- **Confidentialité** : le questionnaire Freelance reste dans le navigateur, rien n’est envoyé.
+- **Build** : AA7.
 
 ---
 
@@ -249,8 +260,8 @@ Le brief demande une séparation **professionnelle / non professionnelle**. Prop
 
 | Document | Route | Contenu |
 | --- | --- | --- |
-| Version du site | `/legal/version` | Maxlware XVZ, version 1.0.0, build AA5, tableau des canaux (production / test / beta) avec le canal actif |
-| Licence du site et des librairies | `/legal/licence` | Site sous MIT + tableau des librairies (React, React Router, Vite, Papicons, Syne) avec licence et lien |
+| Version du site | `/legal/version` | Maxlware XVZ, version 1.0.0, build AA7, tableau des canaux (production / test / beta) avec le canal actif |
+| Licence du site et des librairies | `/legal/licence` | Site sous MIT + tableau des librairies (React, React Router, Vite, Papicons, Leaflet, Syne) avec licence et lien |
 | Conditions d'utilisation | `/legal/conditions` | Objet, accès, propriété intellectuelle, liens externes, responsabilité, droit applicable |
 | Politique de confidentialité | `/legal/confidentialite` | Aucun cookie, aucun formulaire, aucune mesure d'audience. Journaux de l'hébergeur mentionnés de façon neutre, l'hébergement n'est pas choisi. Droits RGPD et contact |
 | Utilisation de l'intelligence artificielle | `/legal/ia` | Le code et certains textes ont été préparés avec l'aide d'outils d'IA, puis relus et validés par Maxlware. Aucun visuel généré par IA. À valider |
@@ -271,6 +282,8 @@ Le brief demande une séparation **professionnelle / non professionnelle**. Prop
 | `src/data/skills.js` | Groupe, nom, description, icône Papicons |
 | `src/data/experiences.js` | Groupe professionnel ou non, nom, sous-titre, description |
 | `src/data/legal.js` | Titre, route, date, blocs de texte, tableaux |
+| `src/data/status.js` | Emplacements (carte), serveurs, Eggs, services et états |
+| `src/data/freelance.js` | Étapes, livraisons, offres, points importants et questions du formulaire |
 
 Textes de l'annexe 1.1 à 1.4 repris mot pour mot, sauf corrections d'orthographe signalées.
 Annexe 1.5 : descriptions de 5 lignes rédigées par moi, à valider.
@@ -280,9 +293,9 @@ Annexe 1.5 : descriptions de 5 lignes rédigées par moi, à valider.
 ## 10. Version, build, canaux
 
 - Version : **1.0.0**, affichée sur `/legal/version`.
-- Build : **AA5**. Chaque modification incrémente : AA6, … AA9, AB1.
+- Build : **AA7**. Chaque modification incrémente : AA8, … AA9, AB1.
 - Canaux : `production`, `test`, `beta`. Le site public sera `production`. Le canal actif est défini dans `site.js` et affiché en pastille.
-- Attribut `data-build="AA5"` sur la racine du document.
+- Attribut `data-build="AA7"` sur la racine du document.
 
 ---
 
@@ -369,7 +382,7 @@ Routes inconnues : redirection vers `/`.
 - [x] **M4 — Projets** : descriptions de 5 lignes, bannières, années.
 - [x] **M5 — Légal** : liste, six documents, algorigramme PNG, page version.
 - [x] **M6 — Finitions** : accessibilité, responsive, SEO, poids des médias.
-- [x] **M7 — Livraison** : build AA5, vérifications, aperçu local.
+- [x] **M7 — Livraison** : build AA7, vérifications, aperçu local.
 
 Chaque étape se termine par un build qui passe.
 

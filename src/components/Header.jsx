@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Cross, Folder, Home, Menu, Moon, Paper, Sun } from '@getpapillon/papicons';
+import { Cross, Folder, Home, Menu, Moon, Paper, Pen, Sun, Wifi } from '@getpapillon/papicons';
 import { site } from '../data/site.js';
 import { copyText } from '../utils/clipboard.js';
 import { useToast } from './Toast.jsx';
@@ -8,6 +8,8 @@ import { useToast } from './Toast.jsx';
 const navItems = [
   { to: '/', label: 'Accueil', end: true, Icon: Home },
   { to: '/projects', label: 'Projets', Icon: Folder },
+  { to: '/freelance', label: 'Freelance', Icon: Pen },
+  { to: '/status', label: 'Statuts', Icon: Wifi },
   { to: '/legal', label: 'Légal', Icon: Paper },
 ];
 

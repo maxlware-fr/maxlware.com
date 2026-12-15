@@ -7,12 +7,16 @@
   "license": "MIT",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
+    "start": "python scripts/dev.py",
+    "start:lan": "python scripts/dev.py --lan",
+    "dev:lan": "vite --host 0.0.0.0",
     "build": "vite build",
     "release": "python scripts/release.py",
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {
     "@getpapillon/papicons": "^0.2.4",
+    "leaflet": "^1.9.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7"
