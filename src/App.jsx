@@ -7,6 +7,8 @@ import Home from './pages/Home.jsx';
 import Projects from './pages/Projects.jsx';
 import Freelance from './pages/Freelance.jsx';
 import Status from './pages/Status.jsx';
+import Stats from './pages/Stats.jsx';
+import Playground from './pages/Playground.jsx';
 import Legal from './pages/Legal.jsx';
 import LegalDocument from './pages/LegalDocument.jsx';
 
@@ -36,6 +38,8 @@ export default function App() {
           <Route path="/projects" element={<Projects />} />
           <Route path="/freelance" element={<Freelance />} />
           <Route path="/status" element={<Status />} />
+          <Route path="/stats" element={<Stats />} />
+          <Route path="/playground" element={<Playground />} />
           <Route path="/legal" element={<Legal />} />
           <Route path="/legal/:slug" element={<LegalDocument />} />
           <Route path="*" element={<Navigate to="/" replace />} />

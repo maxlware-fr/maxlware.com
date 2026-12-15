@@ -4,13 +4,13 @@
 | --- | --- |
 | Projet | Maxlware XVZ |
 | Version | 1.0.0 |
-| Build | AA7 |
+| Build | AA8 |
 | Canal | production (test et beta disponibles) |
 | Stack | React + Vite + JavaScript, React Router |
 | Police | Syne (auto-hébergée), icônes Papicons |
 | Footer | texte Syne avec trois vrais liens |
-| Statut | Livré — build AA7, médias à fournir |
-| Pages | `/`, `/projects`, `/freelance`, `/status`, `/legal`, `/legal/:slug` |
+| Statut | Livré — build AA8, médias à fournir |
+| Pages | `/`, `/projects`, `/freelance`, `/status`, `/stats`, `/playground`, `/legal`, `/legal/:slug` |
 | Date du plan | 12/12/2026 |
 
 ---
@@ -68,6 +68,15 @@
 - **Navigation** : Freelance et Statuts ajoutés entre Projets et Légal.
 - **Confidentialité** : le questionnaire Freelance reste dans le navigateur, rien n’est envoyé.
 - **Build** : AA7.
+
+---
+
+## Révisions — build AA8 (15/12/2026)
+
+- **Statistiques** : nouvelle page `/stats` — chiffres clés et graphiques en bâton (visites par mois, pages les plus visitées, clics par élément, visites par appareil). Les données sont fictives et indicatives, en attendant le backend. Export en CSV ou en JSON.
+- **Playground** : nouvelle page `/playground` — présente les petits projets à venir et indique « Pas encore disponible », avec un lien vers Projets.
+- **Navigation** : Statistiques et Playground ajoutés entre Statuts et Légal. Le header garde la largeur de 5 liens au maximum ; des flèches gauche et droite permettent de voir les autres liens sur ordinateur et tablette, et le lien actif est recentré.
+- **Build** : AA8.
 
 ---
 
@@ -159,11 +168,12 @@ Header, Footer, Hero, ProjectMarquee, SectionHeading, SkillItem, ExperienceCard,
 
 ## 4. Header (identique sur toutes les pages)
 
-- Fixe en haut, 72 px, fond blanc à 80 % + flou, bordure basse.
+- Fixe en haut, 72 px, fond translucide + flou, bordure basse.
 - À gauche : **symbole du logo** (PNG fourni, recadré de ses marges transparentes), puis **logotype Maxlware** (PNG blanc inversé en `#161616`).
-- À droite : `Accueil`, `Projets`, `Légal`.
-- Page active : pastille arrondie avec contour encre et `aria-current="page"`.
-- Mobile (≤ 768 px) : bouton Papicons `menu`, panneau plein écran, fermeture par `cross`, touche Échap et clic sur un lien.
+- À droite : `Accueil`, `Projets`, `Freelance`, `Statuts`, `Statistiques`, `Playground`, `Légal`, puis le bouton de thème.
+- Menu limité à la largeur de **5 liens au maximum**. Sur ordinateur et tablette, des flèches gauche et droite apparaissent selon les liens cachés, et le lien actif est recentré.
+- Page active : pastille arrondie avec contour encre.
+- Mobile (≤ 1000 px) : bouton Papicons `menu`, panneau plein écran, fermeture par `cross`, touche Échap et clic sur un lien.
 - Lien d'évitement « Aller au contenu ».
 
 ---
@@ -260,7 +270,7 @@ Le brief demande une séparation **professionnelle / non professionnelle**. Prop
 
 | Document | Route | Contenu |
 | --- | --- | --- |
-| Version du site | `/legal/version` | Maxlware XVZ, version 1.0.0, build AA7, tableau des canaux (production / test / beta) avec le canal actif |
+| Version du site | `/legal/version` | Maxlware XVZ, version 1.0.0, build AA8, tableau des canaux (production / test / beta) avec le canal actif |
 | Licence du site et des librairies | `/legal/licence` | Site sous MIT + tableau des librairies (React, React Router, Vite, Papicons, Leaflet, Syne) avec licence et lien |
 | Conditions d'utilisation | `/legal/conditions` | Objet, accès, propriété intellectuelle, liens externes, responsabilité, droit applicable |
 | Politique de confidentialité | `/legal/confidentialite` | Aucun cookie, aucun formulaire, aucune mesure d'audience. Journaux de l'hébergeur mentionnés de façon neutre, l'hébergement n'est pas choisi. Droits RGPD et contact |
@@ -284,6 +294,7 @@ Le brief demande une séparation **professionnelle / non professionnelle**. Prop
 | `src/data/legal.js` | Titre, route, date, blocs de texte, tableaux |
 | `src/data/status.js` | Emplacements (carte), serveurs, Eggs, services et états |
 | `src/data/freelance.js` | Étapes, livraisons, offres, points importants et questions du formulaire |
+| `src/data/stats.js` | Résumé, visites par mois, pages les plus visitées, clics par élément, appareils et exports CSV/JSON indicatifs |
 
 Textes de l'annexe 1.1 à 1.4 repris mot pour mot, sauf corrections d'orthographe signalées.
 Annexe 1.5 : descriptions de 5 lignes rédigées par moi, à valider.
@@ -293,9 +304,9 @@ Annexe 1.5 : descriptions de 5 lignes rédigées par moi, à valider.
 ## 10. Version, build, canaux
 
 - Version : **1.0.0**, affichée sur `/legal/version`.
-- Build : **AA7**. Chaque modification incrémente : AA8, … AA9, AB1.
+- Build : **AA8**. Chaque modification incrémente : AA9, AB1, …
 - Canaux : `production`, `test`, `beta`. Le site public sera `production`. Le canal actif est défini dans `site.js` et affiché en pastille.
-- Attribut `data-build="AA7"` sur la racine du document.
+- Attribut `data-build="AA8"` sur la racine du document.
 
 ---
 
@@ -340,7 +351,7 @@ Aucun poster à fournir : un dégradé s'affiche avant le chargement de la vidé
 ## 15. Référencement
 
 - `lang="fr"`, titre et description uniques par page.
-- Titres : `Accueil — Maxlware XVZ`, `Projets — Maxlware XVZ`, `Informations légales — Maxlware XVZ`.
+- Titres : `Accueil — Maxlware XVZ`, `Projets — Maxlware XVZ`, `Freelance — Maxlware XVZ`, `Statuts — Maxlware XVZ`, `Statistiques — Maxlware XVZ`, `Playground — Maxlware XVZ`, `Informations légales — Maxlware XVZ`.
 - `theme-color` clair, Open Graph. Image de partage fournie par toi (facultative).
 - Favicon : redimensionnement du logo fourni en 512 × 512, aucune création.
 
@@ -364,9 +375,12 @@ Aucun poster à fournir : un dégradé s'affiche avant le chargement de la vidé
    ├─ App.jsx
    ├─ styles/        tokens.css, app.css
    ├─ components/    Header, Footer, Hero, ProjectMarquee, SectionHeading, Skills,
-   │                 Experiences, ContactBand, LegalRow, LegalArticle, SmartImage, PageMeta
-   ├─ pages/         Home, Projects, Legal, LegalDocument
-   └─ data/          site.js, projects.js, skills.js, experiences.js, legal.js
+   │                 Experiences, ContactBand, LegalRow, LegalArticle, SmartImage, PageMeta,
+   │                 BriefForm, StatusBadge, StatusMap, BarChart, Toast
+   ├─ pages/         Home, Projects, Freelance, Status, Stats, Playground, Legal, LegalDocument
+   ├─ utils/         clipboard.js, download.js, format.js
+   └─ data/          site.js, projects.js, skills.js, experiences.js, legal.js, freelance.js,
+                     status.js, stats.js
 ```
 
 Routes inconnues : redirection vers `/`.
@@ -383,6 +397,7 @@ Routes inconnues : redirection vers `/`.
 - [x] **M5 — Légal** : liste, six documents, algorigramme PNG, page version.
 - [x] **M6 — Finitions** : accessibilité, responsive, SEO, poids des médias.
 - [x] **M7 — Livraison** : build AA7, vérifications, aperçu local.
+- [x] **M8 — Statistiques et Playground** : pages Statistiques et Playground, header limité à 5 liens avec flèches, build AA8.
 
 Chaque étape se termine par un build qui passe.
 
