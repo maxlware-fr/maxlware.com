@@ -10,13 +10,14 @@ export const getStatus = (id) => statusList.find((status) => status.id === id) ?
 
 export const locations = [
   {
-    id: 'gravelines',
-    city: 'Gravelines',
-    prefix: 'GRV',
-    region: 'Hauts-de-France',
-    lat: 50.9871,
-    lng: 2.1255,
-    servers: 1,
+    id: 'strasbourg',
+    city: 'Strasbourg',
+    prefix: 'STG',
+    region: 'Grand Est',
+    lat: 48.5734,
+    lng: 7.7521,
+    role: 'Serveur principal',
+    status: 'operational',
   },
   {
     id: 'paris',
@@ -25,33 +26,34 @@ export const locations = [
     region: 'Île-de-France',
     lat: 48.8566,
     lng: 2.3522,
-    servers: 1,
+    role: 'Serveur secondaire',
+    status: 'operational',
   },
 ];
 
 export const servers = [
   {
-    id: 'GRV-01',
+    id: 'STG-01',
     name: 'Serveur principal',
-    prefix: 'GRV',
-    location: 'Gravelines',
+    prefix: 'STG',
+    location: 'Strasbourg',
     role: 'Sites, API et automatisations',
     status: 'operational',
     eggs: [
       {
-        id: 'GRV-01-WEB',
+        id: 'STG-01-WEB',
         name: 'Web',
         description: 'Sites et portfolio hébergés sur le serveur.',
         status: 'operational',
       },
       {
-        id: 'GRV-01-API',
+        id: 'STG-01-API',
         name: 'API',
         description: 'Points d’accès utilisés par les applications.',
         status: 'operational',
       },
       {
-        id: 'GRV-01-BOT',
+        id: 'STG-01-BOT',
         name: 'Bot',
         description: 'Robot Discord et tâches automatiques.',
         status: 'operational',

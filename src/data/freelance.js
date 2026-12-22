@@ -80,19 +80,50 @@ export const importantPoints = [
   },
 ];
 
-export const requestTypes = [
-  'Création d’un site',
-  'Création d’une application',
-  'Maintenance ou évolution',
-  'Autre demande',
-];
-
-export const projectTypes = ['Site vitrine', 'Portfolio', 'Application web', 'Outil sur mesure', 'Autre'];
-
-export const budgetRanges = [
-  'Moins de 500 €',
-  '500 € à 1 000 €',
-  '1 000 € à 2 500 €',
-  'Plus de 2 500 €',
-  'Je ne sais pas encore',
+export const briefQuestions = [
+  {
+    id: 'requestType',
+    type: 'choice',
+    question: 'Quel type de demande as-tu ?',
+    options: ['Création d’un site', 'Création d’une application', 'Maintenance ou évolution', 'Autre demande'],
+  },
+  {
+    id: 'projectType',
+    type: 'choice',
+    question: 'Quel type de projet est concerné ?',
+    options: ['Site vitrine', 'Portfolio', 'Application web', 'Outil sur mesure', 'Autre'],
+  },
+  {
+    id: 'budget',
+    type: 'choice',
+    question: 'Quel budget as-tu prévu ?',
+    options: ['Moins de 500 €', '500 € à 1 000 €', '1 000 € à 2 500 €', 'Plus de 2 500 €', 'Je ne sais pas encore'],
+  },
+  {
+    id: 'date',
+    type: 'date',
+    question: 'Pour quand souhaites-tu la livraison ?',
+    hint: 'Facultatif : tu peux laisser ce champ vide.',
+    optional: true,
+  },
+  {
+    id: 'name',
+    type: 'text',
+    question: 'Comment t’appelles-tu ?',
+    placeholder: 'Ton nom ou ton pseudo',
+    autoComplete: 'name',
+  },
+  {
+    id: 'email',
+    type: 'email',
+    question: 'À quelle adresse mail puis-je te répondre ?',
+    placeholder: 'ton@adresse.fr',
+    autoComplete: 'email',
+  },
+  {
+    id: 'description',
+    type: 'textarea',
+    question: 'Décris ton projet en quelques phrases.',
+    placeholder: 'Ce que tu veux créer, pour qui, et ce qui est important pour toi.',
+  },
 ];

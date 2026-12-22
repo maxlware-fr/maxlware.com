@@ -166,7 +166,7 @@ export default function Freelance() {
           <SectionHeading
             label="Contact"
             title="Parlons de ton projet"
-            aside="Réponds aux questions ci-dessous : le message se prépare automatiquement, puis tu peux le copier ou l’ouvrir dans ton logiciel de mail."
+            aside="Réponds aux questions une par une. Le message se prépare à la fin, puis tu peux le copier ou l’ouvrir dans ton logiciel de mail."
             id="freelance-contact-title"
           />
           <BriefForm />

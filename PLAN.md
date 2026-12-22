@@ -4,13 +4,13 @@
 | --- | --- |
 | Projet | Maxlware XVZ |
 | Version | 1.0.0 |
-| Build | AA8 |
+| Build | AB2 |
 | Canal | production (test et beta disponibles) |
 | Stack | React + Vite + JavaScript, React Router |
 | Police | Syne (auto-hébergée), icônes Papicons |
 | Footer | texte Syne avec trois vrais liens |
-| Statut | Livré — build AA8, médias à fournir |
-| Pages | `/`, `/projects`, `/freelance`, `/status`, `/stats`, `/playground`, `/legal`, `/legal/:slug` |
+| Statut | Livré — build AB2, médias à fournir |
+| Pages | `/`, `/projects`, `/freelance`, `/status`, `/stats`, `/playground`, `/jobs`, `/legal`, `/legal/:slug` |
 | Date du plan | 12/12/2026 |
 
 ---
@@ -77,6 +77,37 @@
 - **Playground** : nouvelle page `/playground` — présente les petits projets à venir et indique « Pas encore disponible », avec un lien vers Projets.
 - **Navigation** : Statistiques et Playground ajoutés entre Statuts et Légal. Le header garde la largeur de 5 liens au maximum ; des flèches gauche et droite permettent de voir les autres liens sur ordinateur et tablette, et le lien actif est recentré.
 - **Build** : AA8.
+
+---
+
+## Révisions — build AA9 (22/12/2026)
+
+- **Statuts** : Strasbourg (STG) remplace Gravelines comme serveur principal ; Paris (CDG) reste le serveur secondaire. Page refaite dans l’esprit d’une page de statut classique : bandeau global, services, serveurs avec leurs Eggs visibles, incidents, carte des emplacements et légende. Données de démonstration.
+- **Freelance** : questionnaire étape par étape, une question à la fois avec des choix façon QCM. Le message de la demande n’apparaît qu’à la fin.
+- **Jobs** : nouvelle page `/jobs` pour travailler avec Maxlware — chaîne YouTube, Développement, Moeworth Studios et MTN (Maxlware Transportation Network). Aucune offre disponible pour le moment.
+- **404** : nouvelle page « Erreur 404... Où étais-tu passé ?! » pour les adresses inconnues.
+- **Légal** : ajout des « Mentions légales », avec des informations d’exemple à compléter. Dates mises à jour au 22/12/2026.
+- **Expériences** : liens vers OVHcloud, Croix (59), ÉcoleDirecte Plus et EletrixCloud.
+- **Navigation** : Jobs ajouté entre Playground et Légal.
+- **Build** : AA9.
+
+---
+
+## Révisions — build AB1 (22/12/2026)
+
+- **Freelance** : le questionnaire ne prend plus le focus au chargement ; la page s’ouvre de nouveau en haut.
+- **404** : « Erreur 404... » en grand, avec « Où étais-tu passé ?! » en sous-titre.
+- **Mentions légales** : informations réelles pour l’éditeur, le responsable de la publication et l’hébergement (OVHcloud).
+- **Secret** : 10 clics de suite sur le logo Maxlware depuis l’accueil remplacent « Hej! » par « New Order » avec le son, jusqu’à la fin du son. Un faux succès Steam « Uber Eats à parlé » apparaît ensuite.
+- **Build** : AB1.
+
+---
+
+## Révisions — build AB2 (22/12/2026)
+
+- **Succès Steam** : notification refaite façon ancien popup Steam — fond sombre dégradé, carré blanc avec le logo Maxlware, texte simple.
+- **Secret** : son Uber Eats raccourci à 10 secondes avec un fondu de sortie.
+- **Build** : AB2.
 
 ---
 
@@ -170,7 +201,7 @@ Header, Footer, Hero, ProjectMarquee, SectionHeading, SkillItem, ExperienceCard,
 
 - Fixe en haut, 72 px, fond translucide + flou, bordure basse.
 - À gauche : **symbole du logo** (PNG fourni, recadré de ses marges transparentes), puis **logotype Maxlware** (PNG blanc inversé en `#161616`).
-- À droite : `Accueil`, `Projets`, `Freelance`, `Statuts`, `Statistiques`, `Playground`, `Légal`, puis le bouton de thème.
+- À droite : `Accueil`, `Projets`, `Freelance`, `Statuts`, `Statistiques`, `Playground`, `Jobs`, `Légal`, puis le bouton de thème.
 - Menu limité à la largeur de **5 liens au maximum**. Sur ordinateur et tablette, des flèches gauche et droite apparaissent selon les liens cachés, et le lien actif est recentré.
 - Page active : pastille arrondie avec contour encre.
 - Mobile (≤ 1000 px) : bouton Papicons `menu`, panneau plein écran, fermeture par `cross`, touche Échap et clic sur un lien.
@@ -270,7 +301,8 @@ Le brief demande une séparation **professionnelle / non professionnelle**. Prop
 
 | Document | Route | Contenu |
 | --- | --- | --- |
-| Version du site | `/legal/version` | Maxlware XVZ, version 1.0.0, build AA8, tableau des canaux (production / test / beta) avec le canal actif |
+| Version du site | `/legal/version` | Maxlware XVZ, version 1.0.0, build AB2, tableau des canaux (production / test / beta) avec le canal actif |
+| Mentions légales | `/legal/mentions` | Éditeur, responsable de publication, hébergement (OVHcloud), propriété intellectuelle et données personnelles |
 | Licence du site et des librairies | `/legal/licence` | Site sous MIT + tableau des librairies (React, React Router, Vite, Papicons, Leaflet, Syne) avec licence et lien |
 | Conditions d'utilisation | `/legal/conditions` | Objet, accès, propriété intellectuelle, liens externes, responsabilité, droit applicable |
 | Politique de confidentialité | `/legal/confidentialite` | Aucun cookie, aucun formulaire, aucune mesure d'audience. Journaux de l'hébergeur mentionnés de façon neutre, l'hébergement n'est pas choisi. Droits RGPD et contact |
@@ -293,8 +325,9 @@ Le brief demande une séparation **professionnelle / non professionnelle**. Prop
 | `src/data/experiences.js` | Groupe professionnel ou non, nom, sous-titre, description |
 | `src/data/legal.js` | Titre, route, date, blocs de texte, tableaux |
 | `src/data/status.js` | Emplacements (carte), serveurs, Eggs, services et états |
-| `src/data/freelance.js` | Étapes, livraisons, offres, points importants et questions du formulaire |
+| `src/data/freelance.js` | Étapes, livraisons, offres, points importants et questions du questionnaire étape par étape |
 | `src/data/stats.js` | Résumé, visites par mois, pages les plus visitées, clics par élément, appareils et exports CSV/JSON indicatifs |
+| `src/data/jobs.js` | Équipes (chaîne YouTube, Développement, Moeworth Studios, MTN) et offres, aucune disponible |
 
 Textes de l'annexe 1.1 à 1.4 repris mot pour mot, sauf corrections d'orthographe signalées.
 Annexe 1.5 : descriptions de 5 lignes rédigées par moi, à valider.
@@ -304,9 +337,9 @@ Annexe 1.5 : descriptions de 5 lignes rédigées par moi, à valider.
 ## 10. Version, build, canaux
 
 - Version : **1.0.0**, affichée sur `/legal/version`.
-- Build : **AA8**. Chaque modification incrémente : AA9, AB1, …
+- Build : **AB2**. Chaque modification incrémente : AB3, …
 - Canaux : `production`, `test`, `beta`. Le site public sera `production`. Le canal actif est défini dans `site.js` et affiché en pastille.
-- Attribut `data-build="AA8"` sur la racine du document.
+- Attribut `data-build="AB2"` sur la racine du document.
 
 ---
 
@@ -351,7 +384,7 @@ Aucun poster à fournir : un dégradé s'affiche avant le chargement de la vidé
 ## 15. Référencement
 
 - `lang="fr"`, titre et description uniques par page.
-- Titres : `Accueil — Maxlware XVZ`, `Projets — Maxlware XVZ`, `Freelance — Maxlware XVZ`, `Statuts — Maxlware XVZ`, `Statistiques — Maxlware XVZ`, `Playground — Maxlware XVZ`, `Informations légales — Maxlware XVZ`.
+- Titres : `Accueil — Maxlware XVZ`, `Projets — Maxlware XVZ`, `Freelance — Maxlware XVZ`, `Statuts — Maxlware XVZ`, `Statistiques — Maxlware XVZ`, `Playground — Maxlware XVZ`, `Jobs — Maxlware XVZ`, `Informations légales — Maxlware XVZ`, `Erreur 404 — Maxlware XVZ`.
 - `theme-color` clair, Open Graph. Image de partage fournie par toi (facultative).
 - Favicon : redimensionnement du logo fourni en 512 × 512, aucune création.
 
@@ -369,6 +402,7 @@ Aucun poster à fournir : un dégradé s'affiche avant le chargement de la vidé
 │  ├─ images/        (tous les PNG)
 │  ├─ fonts/         (Syne latin + licence OFL)
 │  ├─ video/         (hero.mp4)
+│  ├─ sounds/        (uber-eats-new-order.mp3, steam-achievement.mp3)
 │  └─ _redirects     (routes profondes sur hébergement statique)
 └─ src/
    ├─ main.jsx
@@ -377,13 +411,13 @@ Aucun poster à fournir : un dégradé s'affiche avant le chargement de la vidé
    ├─ components/    Header, Footer, Hero, ProjectMarquee, SectionHeading, Skills,
    │                 Experiences, ContactBand, LegalRow, LegalArticle, SmartImage, PageMeta,
    │                 BriefForm, StatusBadge, StatusMap, BarChart, Toast
-   ├─ pages/         Home, Projects, Freelance, Status, Stats, Playground, Legal, LegalDocument
+   ├─ pages/         Home, Projects, Freelance, Status, Stats, Playground, Jobs, NotFound, Legal, LegalDocument
    ├─ utils/         clipboard.js, download.js, format.js
    └─ data/          site.js, projects.js, skills.js, experiences.js, legal.js, freelance.js,
-                     status.js, stats.js
+                     status.js, stats.js, jobs.js
 ```
 
-Routes inconnues : redirection vers `/`.
+Routes inconnues : page 404 personnalisée.
 
 ## 17. Étapes
 
@@ -398,6 +432,9 @@ Routes inconnues : redirection vers `/`.
 - [x] **M6 — Finitions** : accessibilité, responsive, SEO, poids des médias.
 - [x] **M7 — Livraison** : build AA7, vérifications, aperçu local.
 - [x] **M8 — Statistiques et Playground** : pages Statistiques et Playground, header limité à 5 liens avec flèches, build AA8.
+- [x] **M9 — Statuts, Jobs, 404 et mentions légales** : refonte des statuts avec Strasbourg, questionnaire Freelance étape par étape, pages Jobs et 404, mentions légales d’exemple, liens des expériences, build AA9.
+- [x] **M10 — Ajustements et secret** : retour en haut sur Freelance, nouvelle 404, mentions légales complètes, secret « New Order » et succès Steam, build AB1.
+- [x] **M11 — Succès Steam et son** : notification façon ancien popup Steam, son Uber Eats à 10 secondes, build AB2.
 
 Chaque étape se termine par un build qui passe.
 
@@ -406,7 +443,7 @@ Chaque étape se termine par un build qui passe.
 1. Build de production sans erreur.
 2. Serveur de développement sur `127.0.0.1` et aperçu.
 3. Aucun débordement aux six largeurs testées.
-4. Navigation clavier sur les trois pages.
+4. Navigation clavier sur les pages principales.
 5. Vidéo : boucle, sans son, poster si blocage.
 6. Liens du footer et de contact testés.
 7. Textes légaux relus par toi, descriptions de projets validées.

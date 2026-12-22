@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import { ToastProvider } from './components/Toast.jsx';
@@ -9,8 +9,10 @@ import Freelance from './pages/Freelance.jsx';
 import Status from './pages/Status.jsx';
 import Stats from './pages/Stats.jsx';
 import Playground from './pages/Playground.jsx';
+import Jobs from './pages/Jobs.jsx';
 import Legal from './pages/Legal.jsx';
 import LegalDocument from './pages/LegalDocument.jsx';
+import NotFound from './pages/NotFound.jsx';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -40,9 +42,10 @@ export default function App() {
           <Route path="/status" element={<Status />} />
           <Route path="/stats" element={<Stats />} />
           <Route path="/playground" element={<Playground />} />
+          <Route path="/jobs" element={<Jobs />} />
           <Route path="/legal" element={<Legal />} />
           <Route path="/legal/:slug" element={<LegalDocument />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />

@@ -1,4 +1,4 @@
-const UPDATED = '15/12/2026';
+const UPDATED = '22/12/2026';
 
 export const legalDocuments = [
   {
@@ -23,6 +23,43 @@ export const legalDocuments = [
         text: "Chaque modification du site incrémente le build : AA1, AA2, puis AB1 après AA9. Le numéro de version change seulement pour une évolution majeure du site.",
       },
       { type: 'note', text: 'La pastille de cette page indique le canal actif de la version que tu consultes.' },
+    ],
+  },
+  {
+    slug: 'mentions',
+    title: 'Mentions légales',
+    updated: UPDATED,
+    summary: 'Éditeur, responsable de publication et hébergeur du site.',
+    blocks: [
+      { type: 'h2', text: 'Éditeur du site' },
+      {
+        type: 'list',
+        items: ['Nom ou pseudonyme : Maxlware', 'Statut : Particulier', 'Adresse mail : contact@maxlware.com'],
+      },
+      { type: 'h2', text: 'Responsable de la publication' },
+      {
+        type: 'p',
+        text: 'Maxlware, joignable à contact@maxlware.com.',
+      },
+      { type: 'h2', text: 'Hébergement' },
+      {
+        type: 'list',
+        items: [
+          'Hébergeur : OVHcloud',
+          'Adresse : 2 rue Kellermann - 59100 Roubaix - France',
+          'Site : https://www.ovhcloud.com/fr/',
+        ],
+      },
+      { type: 'h2', text: 'Propriété intellectuelle' },
+      {
+        type: 'p',
+        text: 'Le contenu de ce site (textes, visuels, logo) appartient à Maxlware, sauf mention contraire. Le code source est publié sous licence MIT.',
+      },
+      { type: 'h2', text: 'Données personnelles' },
+      {
+        type: 'p',
+        text: 'Le site ne collecte aucune donnée personnelle et n’utilise aucun cookie. Pour en savoir plus, consulte la politique de confidentialité.',
+      },
     ],
   },
   {
@@ -179,9 +216,13 @@ export const legalDocuments = [
         items: [
           "Le visiteur arrive sur l'accueil. Il peut y lire la présentation, les compétences, les expériences et les contacts.",
           'Le lien Projets mène à la liste des projets. Chaque projet affiche sa bannière, son année et sa description.',
-          'Le lien Légal mène à la liste des six documents.',
+          'Freelance présente la méthode, les livraisons, les offres et un questionnaire étape par étape pour préparer une demande par mail.',
+          'Statuts affiche l’état des serveurs de Strasbourg et de Paris, des services et des incidents.',
+          'Statistiques présente des chiffres indicatifs sous forme de graphiques, avec un export CSV ou JSON. Playground annonce les petits projets à venir.',
+          'Jobs regroupe les demandes pour la chaîne YouTube, le développement, Moeworth Studios et MTN. Aucune offre n’est disponible pour le moment.',
+          'Le lien Légal mène à la liste des sept documents, dont les mentions légales.',
           'Un clic sur un document ouvre sa page. Le lien retour ramène à la liste.',
-          "Une route inconnue renvoie vers l'accueil.",
+          "Une route inconnue affiche la page 404, avec un lien pour revenir à l'accueil.",
         ],
       },
       { type: 'note', text: 'Le schéma est une image PNG. La liste ci-dessus en donne le contenu.' },

@@ -3,6 +3,15 @@ import { experienceGroups } from '../data/experiences.js';
 
 const icons = { Ecoledirecte, Globe, Pillar };
 
+function MaybeLink({ href, children }) {
+  if (!href) return children;
+  return (
+    <a className="entry__link" href={href} target="_blank" rel="noreferrer">
+      {children}
+    </a>
+  );
+}
+
 export default function Experiences() {
   return (
     <div className="exp">
@@ -26,10 +35,15 @@ export default function Experiences() {
                   <div className="entry__body">
                     <h4 className="entry__role">{item.role}</h4>
                     <p className="entry__company">
-                      <strong>{item.company}</strong>
+                      <strong>
+                        <MaybeLink href={item.url}>{item.company}</MaybeLink>
+                      </strong>
                       {item.place && (
                         <>
-                          , à <strong>{item.place}</strong>
+                          , à{' '}
+                          <strong>
+                            <MaybeLink href={item.placeUrl}>{item.place}</MaybeLink>
+                          </strong>
                         </>
                       )}
                     </p>

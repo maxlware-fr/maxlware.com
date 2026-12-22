@@ -14,6 +14,7 @@ export default function Hero() {
   const [videoOk, setVideoOk] = useState(true);
   const [videoReady, setVideoReady] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
+  const [secretActive, setSecretActive] = useState(() => document.documentElement.dataset.secret === 'new-order');
   const videoRef = useRef(null);
 
   useEffect(() => {
@@ -22,6 +23,12 @@ export default function Hero() {
     const onChange = (event) => setReduceMotion(event.matches);
     query.addEventListener('change', onChange);
     return () => query.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    const onSecret = (event) => setSecretActive(Boolean(event.detail?.active));
+    window.addEventListener('maxlware:secret', onSecret);
+    return () => window.removeEventListener('maxlware:secret', onSecret);
   }, []);
 
   const showVideo = videoOk && !reduceMotion;
@@ -60,24 +67,30 @@ export default function Hero() {
         <div className="hero__scrim" aria-hidden="true" />
 
         <div className="hero__content">
-          <h1 className="hero__title" id="hero-title">
+          <h1 className={`hero__title${secretActive ? ' is-secret' : ''}`} id="hero-title">
             <span className="visually-hidden">Maxlware — </span>
-            <span className="hero__titleWrap" tabIndex={0} aria-describedby="hej-note">
-              <span className="hero__titleText">Hej!</span>
+            <span
+              className="hero__titleWrap"
+              tabIndex={secretActive ? undefined : 0}
+              aria-describedby={secretActive ? undefined : 'hej-note'}
+            >
+              <span className="hero__titleText">{secretActive ? 'New Order' : 'Hej!'}</span>
               <span className="hero__mark" aria-hidden="true" />
-              <span className="hero__note" id="hej-note">
-                <span className="hero__noteText">
-                  <Info size={14} aria-hidden="true" />
-                  <span>Hej = Bonjour en suédois</span>
+              {!secretActive && (
+                <span className="hero__note" id="hej-note">
+                  <span className="hero__noteText">
+                    <Info size={14} aria-hidden="true" />
+                    <span>Hej = Bonjour en suédois</span>
+                  </span>
+                  <a
+                    href="https://www.ikea.com/fr/fr/this-is-ikea/about-us/"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    En savoir plus
+                  </a>
                 </span>
-                <a
-                  href="https://www.ikea.com/fr/fr/this-is-ikea/about-us/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  En savoir plus
-                </a>
-              </span>
+              )}
             </span>
           </h1>
 

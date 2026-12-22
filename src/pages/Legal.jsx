@@ -7,7 +7,7 @@ export default function Legal() {
     <>
       <PageMeta
         title="Informations légales — Maxlware XVZ"
-        description="Version du site, licence MIT, conditions d’utilisation, politique de confidentialité, utilisation de l’IA et algorigramme de Maxlware XVZ."
+        description="Mentions légales, version du site, licence MIT, conditions d’utilisation, politique de confidentialité, utilisation de l’IA et algorigramme de Maxlware XVZ."
       />
 
       <header className="page-head">
@@ -15,8 +15,8 @@ export default function Legal() {
           <p className="eyebrow">Légal</p>
           <h1>Informations légales</h1>
           <p className="page-head__intro">
-            Les documents qui encadrent le site : version, licences, conditions, confidentialité, intelligence
-            artificielle et algorigramme. Chaque document indique sa date de dernière modification.
+            Les documents qui encadrent le site : mentions légales, version, licences, conditions, confidentialité,
+            intelligence artificielle et algorigramme. Chaque document indique sa date de dernière modification.
           </p>
         </div>
       </header>

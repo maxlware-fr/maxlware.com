@@ -101,7 +101,7 @@ export default function LegalArticle({ blocks }) {
               <figure className="algo" key={key}>
                 <SmartImage
                   src="/images/algorigramme.png"
-                  alt="Schéma des pages du site : accueil, projets, documents légaux et retour"
+                  alt="Schéma des pages du site : accueil, projets, freelance, statuts, statistiques, playground, jobs, légal et page 404"
                   label="Algorigramme du site"
                   loading="eager"
                 />

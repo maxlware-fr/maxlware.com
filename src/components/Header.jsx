@@ -13,6 +13,7 @@ import {
   Pie,
   Play,
   Sun,
+  Users,
   Wifi,
 } from '@getpapillon/papicons';
 import { site } from '../data/site.js';
@@ -26,6 +27,7 @@ const navItems = [
   { to: '/status', label: 'Statuts', Icon: Wifi },
   { to: '/stats', label: 'Statistiques', Icon: Pie },
   { to: '/playground', label: 'Playground', Icon: Play },
+  { to: '/jobs', label: 'Jobs', Icon: Users },
   { to: '/legal', label: 'Légal', Icon: Paper },
 ];
 
@@ -39,10 +41,19 @@ export default function Header() {
   const dialogRef = useRef(null);
   const navRef = useRef(null);
   const [navOverflow, setNavOverflow] = useState({ left: false, right: false });
+  const [achievement, setAchievement] = useState(false);
   const showToast = useToast();
+  const logoClicksRef = useRef(0);
+  const lastLogoClickRef = useRef(0);
+  const logoResetRef = useRef(0);
+  const achievementTimerRef = useRef(0);
+  const secretRunningRef = useRef(false);
+  const newOrderAudioRef = useRef(null);
+  const achievementAudioRef = useRef(null);
 
   useEffect(() => {
     setOpen(false);
+    logoClicksRef.current = 0;
   }, [location.pathname]);
 
   useEffect(() => {
@@ -144,6 +155,70 @@ export default function Header() {
     setTheme((value) => (value === 'dark' ? 'light' : 'dark'));
   };
 
+  useEffect(
+    () => () => {
+      window.clearTimeout(logoResetRef.current);
+      window.clearTimeout(achievementTimerRef.current);
+      newOrderAudioRef.current?.pause();
+      achievementAudioRef.current?.pause();
+      delete document.documentElement.dataset.secret;
+    },
+    [],
+  );
+
+  const finishSecret = () => {
+    if (!secretRunningRef.current) return;
+    secretRunningRef.current = false;
+    delete document.documentElement.dataset.secret;
+    window.dispatchEvent(new CustomEvent('maxlware:secret', { detail: { active: false } }));
+    setAchievement(true);
+    window.clearTimeout(achievementTimerRef.current);
+    achievementTimerRef.current = window.setTimeout(() => setAchievement(false), 8000);
+    const sound = achievementAudioRef.current;
+    if (sound) {
+      sound.currentTime = 0;
+      sound.play().catch(() => {});
+    }
+  };
+
+  const startSecret = () => {
+    if (secretRunningRef.current) return;
+    secretRunningRef.current = true;
+    setAchievement(false);
+    window.clearTimeout(achievementTimerRef.current);
+    document.documentElement.dataset.secret = 'new-order';
+    window.dispatchEvent(new CustomEvent('maxlware:secret', { detail: { active: true } }));
+    const audio = newOrderAudioRef.current;
+    if (audio) {
+      audio.currentTime = 0;
+      audio.play().catch(finishSecret);
+    } else {
+      finishSecret();
+    }
+  };
+
+  const handleBrandClick = () => {
+    if (location.pathname !== '/') return;
+    const now = Date.now();
+    if (now - lastLogoClickRef.current > 2000) logoClicksRef.current = 0;
+    lastLogoClickRef.current = now;
+    logoClicksRef.current += 1;
+    window.clearTimeout(logoResetRef.current);
+    logoResetRef.current = window.setTimeout(() => {
+      logoClicksRef.current = 0;
+    }, 2000);
+    if (logoClicksRef.current >= 10) {
+      logoClicksRef.current = 0;
+      window.clearTimeout(logoResetRef.current);
+      startSecret();
+    }
+  };
+
+  const dismissAchievement = () => {
+    window.clearTimeout(achievementTimerRef.current);
+    setAchievement(false);
+  };
+
   const copySiteUrl = async () => {
     const ok = await copyText(site.url);
     showToast(
@@ -159,7 +234,7 @@ export default function Header() {
     <>
       <header className="site-header">
         <div className="container site-header__inner">
-          <div className="brand">
+          <div className="brand" onClick={handleBrandClick}>
             <button
               type="button"
               className="brand__copy"
@@ -280,6 +355,36 @@ export default function Header() {
           ))}
         </nav>
       </dialog>
+
+      <audio
+        ref={newOrderAudioRef}
+        src="/sounds/uber-eats-new-order.mp3?v=10"
+        preload="none"
+        onEnded={finishSecret}
+        onError={finishSecret}
+      />
+      <audio ref={achievementAudioRef} src="/sounds/steam-achievement.mp3" preload="none" />
+
+      {achievement && (
+        <aside className="steam-achievement" role="status" aria-live="polite" aria-atomic="true">
+          <span className="steam-achievement__icon" aria-hidden="true">
+            <img src="/images/logo-maxlware.png" alt="" width="25" height="32" />
+          </span>
+          <span className="steam-achievement__body">
+            <span className="steam-achievement__label">Succès débloqué</span>
+            <strong className="steam-achievement__title">Uber Eats à parlé</strong>
+            <span className="steam-achievement__subtitle">Avoir cliqué 10 fois sur le logo Maxlware</span>
+          </span>
+          <button
+            type="button"
+            className="steam-achievement__close"
+            aria-label="Fermer la notification"
+            onClick={dismissAchievement}
+          >
+            <Cross size={16} aria-hidden="true" />
+          </button>
+        </aside>
+      )}
     </>
   );
 }

@@ -26,7 +26,7 @@ function createMarkerContent(location) {
 }
 
 function createPopupContent(location) {
-  const status = getStatus('operational');
+  const status = getStatus(location.status ?? 'operational');
   const root = document.createElement('div');
   root.className = 'map-popup';
 
@@ -35,9 +35,7 @@ function createPopupContent(location) {
 
   const meta = document.createElement('span');
   meta.className = 'map-popup__meta';
-  meta.textContent = `Préfixe ${location.prefix} · ${location.region} · ${location.servers} serveur${
-    location.servers > 1 ? 's' : ''
-  }`;
+  meta.textContent = `${location.role} · ${location.region} · préfixe ${location.prefix}`;
 
   const badge = document.createElement('span');
   badge.className = `status-badge status-badge--${status.id}`;
@@ -92,7 +90,7 @@ export default function StatusMap() {
       bounds.push([location.lat, location.lng]);
     });
 
-    map.fitBounds(bounds, { padding: [60, 60], maxZoom: 9 });
+    map.fitBounds(bounds, { padding: [60, 60], maxZoom: 8 });
 
     // La molette zoome seulement après un clic ou un focus dans la carte,
     // pour ne pas bloquer le défilement de la page.
@@ -112,7 +110,7 @@ export default function StatusMap() {
       ref={containerRef}
       className="status-map"
       role="region"
-      aria-label="Carte OpenStreetMap des emplacements : Gravelines (GRV) et Paris (CDG)"
+      aria-label="Carte OpenStreetMap des emplacements : Strasbourg (STG) et Paris (CDG)"
     />
   );
 }

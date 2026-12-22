@@ -5,7 +5,9 @@ export const experienceGroups = [
     items: [
       {
         company: 'OVHcloud',
+        url: 'https://www.ovhcloud.com/fr/',
         place: 'Croix (59)',
+        placeUrl: 'https://maps.app.goo.gl/tNFtVFrp98VebLPb9',
         role: 'Stagiaire Technicien datacenter',
         dates: 'Février 2025',
         icon: 'Pillar',
@@ -20,6 +22,7 @@ export const experienceGroups = [
     items: [
       {
         company: 'ÉcoleDirecte Plus',
+        url: 'https://ecole-directe.plus/#home',
         role: 'Application scolaire',
         icon: 'Ecoledirecte',
         description:
@@ -27,6 +30,7 @@ export const experienceGroups = [
       },
       {
         company: 'EletrixCloud',
+        url: 'https://elxcloud.fr/',
         role: 'Projet indépendant — service de cloud gratuit',
         icon: 'Globe',
         description:
