@@ -1,7 +1,7 @@
 export const site = {
   project: 'Maxlware XVZ',
   version: '1.0.0',
-  build: 'AB2',
+  build: 'AB3',
   channel: 'production',
   channels: [
     {

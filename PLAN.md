@@ -4,12 +4,12 @@
 | --- | --- |
 | Projet | Maxlware XVZ |
 | Version | 1.0.0 |
-| Build | AB2 |
+| Build | AB3 |
 | Canal | production (test et beta disponibles) |
 | Stack | React + Vite + JavaScript, React Router |
 | Police | Syne (auto-hébergée), icônes Papicons |
 | Footer | texte Syne avec trois vrais liens |
-| Statut | Livré — build AB2, médias à fournir |
+| Statut | Livré — build AB3, médias à fournir |
 | Pages | `/`, `/projects`, `/freelance`, `/status`, `/stats`, `/playground`, `/jobs`, `/legal`, `/legal/:slug` |
 | Date du plan | 12/12/2026 |
 
@@ -108,6 +108,12 @@
 - **Succès Steam** : notification refaite façon ancien popup Steam — fond sombre dégradé, carré blanc avec le logo Maxlware, texte simple.
 - **Secret** : son Uber Eats raccourci à 10 secondes avec un fondu de sortie.
 - **Build** : AB2.
+
+---
+
+## Révisions — build AB3 (22/12/2026)
+
+- **Build** : AB3 (aucune autre modification).
 
 ---
 
@@ -301,7 +307,7 @@ Le brief demande une séparation **professionnelle / non professionnelle**. Prop
 
 | Document | Route | Contenu |
 | --- | --- | --- |
-| Version du site | `/legal/version` | Maxlware XVZ, version 1.0.0, build AB2, tableau des canaux (production / test / beta) avec le canal actif |
+| Version du site | `/legal/version` | Maxlware XVZ, version 1.0.0, build AB3, tableau des canaux (production / test / beta) avec le canal actif |
 | Mentions légales | `/legal/mentions` | Éditeur, responsable de publication, hébergement (OVHcloud), propriété intellectuelle et données personnelles |
 | Licence du site et des librairies | `/legal/licence` | Site sous MIT + tableau des librairies (React, React Router, Vite, Papicons, Leaflet, Syne) avec licence et lien |
 | Conditions d'utilisation | `/legal/conditions` | Objet, accès, propriété intellectuelle, liens externes, responsabilité, droit applicable |
@@ -337,9 +343,9 @@ Annexe 1.5 : descriptions de 5 lignes rédigées par moi, à valider.
 ## 10. Version, build, canaux
 
 - Version : **1.0.0**, affichée sur `/legal/version`.
-- Build : **AB2**. Chaque modification incrémente : AB3, …
+- Build : **AB3**. Chaque modification incrémente : AB4, …
 - Canaux : `production`, `test`, `beta`. Le site public sera `production`. Le canal actif est défini dans `site.js` et affiché en pastille.
-- Attribut `data-build="AB2"` sur la racine du document.
+- Attribut `data-build="AB3"` sur la racine du document.
 
 ---
 
@@ -435,6 +441,7 @@ Routes inconnues : page 404 personnalisée.
 - [x] **M9 — Statuts, Jobs, 404 et mentions légales** : refonte des statuts avec Strasbourg, questionnaire Freelance étape par étape, pages Jobs et 404, mentions légales d’exemple, liens des expériences, build AA9.
 - [x] **M10 — Ajustements et secret** : retour en haut sur Freelance, nouvelle 404, mentions légales complètes, secret « New Order » et succès Steam, build AB1.
 - [x] **M11 — Succès Steam et son** : notification façon ancien popup Steam, son Uber Eats à 10 secondes, build AB2.
+- [x] **M12 — Build AB3** : incrément du build, sans autre modification.
 
 Chaque étape se termine par un build qui passe.
 
