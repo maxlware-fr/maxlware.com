@@ -5,6 +5,8 @@ import Footer from './components/Footer.jsx';
 import { ToastProvider } from './components/Toast.jsx';
 import Home from './pages/Home.jsx';
 import Projects from './pages/Projects.jsx';
+import News from './pages/News.jsx';
+import NewsArticle from './pages/NewsArticle.jsx';
 import Freelance from './pages/Freelance.jsx';
 import Status from './pages/Status.jsx';
 import Stats from './pages/Stats.jsx';
@@ -38,6 +40,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<Projects />} />
+          <Route path="/news" element={<News />} />
+          <Route path="/news/:slug" element={<NewsArticle />} />
           <Route path="/freelance" element={<Freelance />} />
           <Route path="/status" element={<Status />} />
           <Route path="/stats" element={<Stats />} />

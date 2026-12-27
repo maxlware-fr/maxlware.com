@@ -6,7 +6,7 @@ import SmartImage from './SmartImage.jsx';
 
 const companies = [
   { name: 'MoeWorth Studios', src: '/images/moeworth.png' },
-  { name: 'ÉcoleDirecte Plus', src: '/images/ecoledirecte-plus.png' },
+  { name: 'ÉcoleDirecte Plus' },
   { name: 'EletrixCloud', src: '/images/eletrixcloud.png' },
 ];
 
@@ -97,7 +97,7 @@ export default function Hero() {
           <div className="hero__plaque" role="group" aria-label="Entreprises où je travaille">
             {companies.map((company) => (
               <SmartImage
-                key={company.src}
+                key={company.name}
                 src={company.src}
                 alt={company.name}
                 label={company.name}

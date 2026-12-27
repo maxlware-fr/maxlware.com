@@ -8,6 +8,7 @@ import {
   Home,
   Menu,
   Moon,
+  Newspaper,
   Paper,
   Pen,
   Pie,
@@ -23,6 +24,7 @@ import { useToast } from './Toast.jsx';
 const navItems = [
   { to: '/', label: 'Accueil', end: true, Icon: Home },
   { to: '/projects', label: 'Projets', Icon: Folder },
+  { to: '/news', label: 'News', Icon: Newspaper },
   { to: '/freelance', label: 'Freelance', Icon: Pen },
   { to: '/status', label: 'Statuts', Icon: Wifi },
   { to: '/stats', label: 'Statistiques', Icon: Pie },

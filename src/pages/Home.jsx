@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+import { ArrowRight, Sparkles } from '@getpapillon/papicons';
 import ContactBand from '../components/ContactBand.jsx';
 import Experiences from '../components/Experiences.jsx';
 import Hero from '../components/Hero.jsx';
@@ -12,6 +14,21 @@ export default function Home() {
         title="Accueil — Maxlware XVZ"
         description="Portfolio de Maxlware, étudiant et développeur indépendant. Projets, compétences, expériences et contact."
       />
+
+      <aside className="home-banner" aria-label="Annonce">
+        <div className="container home-banner__inner">
+          <span className="home-banner__tag">
+            <Sparkles size={13} aria-hidden="true" /> Nouveau
+          </span>
+          <p className="home-banner__text">
+            <strong>Ouverture de mon nouveau portfolio !</strong>
+            <span>Nouvelle version, nouveaux projets et une page News pour suivre les coulisses.</span>
+          </p>
+          <Link className="home-banner__link" to="/news">
+            Voir les news <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
+      </aside>
 
       <Hero />
 

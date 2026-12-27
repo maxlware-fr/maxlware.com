@@ -4,13 +4,13 @@
 | --- | --- |
 | Projet | Maxlware XVZ |
 | Version | 1.0.0 |
-| Build | AB3 |
+| Build | AB4 |
 | Canal | production (test et beta disponibles) |
 | Stack | React + Vite + JavaScript, React Router |
 | Police | Syne (auto-hébergée), icônes Papicons |
-| Footer | texte Syne avec trois vrais liens |
-| Statut | Livré — build AB3, médias à fournir |
-| Pages | `/`, `/projects`, `/freelance`, `/status`, `/stats`, `/playground`, `/jobs`, `/legal`, `/legal/:slug` |
+| Footer | texte Syne avec trois vrais liens et bannière Maxlware (noire en clair, blanche en sombre) |
+| Statut | Livré — build AB4, médias à fournir |
+| Pages | `/`, `/projects`, `/news`, `/news/:slug`, `/freelance`, `/status`, `/stats`, `/playground`, `/jobs`, `/legal`, `/legal/:slug` |
 | Date du plan | 12/12/2026 |
 
 ---
@@ -117,6 +117,17 @@
 
 ---
 
+## Révisions — build AB4 (26/12/2026)
+
+- **Footer** : bannière Maxlware sous la phrase, version noire en mode clair et blanche en mode sombre.
+- **Logos** : logo OVHcloud et icône ÉcoleDirecte Plus dans les expériences, à la place des icônes ; EletrixCloud garde son icône. Le bandeau des partenaires du héro affiche seulement les noms, sans icône.
+- **Projets** : lien GitHub pour chaque projet (Zyntra, LexiARC, maxlware.com), ouvert dans un nouvel onglet.
+- **Accueil** : bandeau d’annonce « Ouverture de mon nouveau portfolio ! » en haut de page.
+- **News** : nouvelle page `/news` et article « MTR PCC, devenir régulateur sera sur Minecraft ! » avec deux vidéos et un lecteur maison.
+- **Build** : AB4.
+
+---
+
 ## 1. Objectif
 
 Refaire le portfolio de zéro : nouvelle direction artistique, nouveau design, nouvelles images.
@@ -207,7 +218,7 @@ Header, Footer, Hero, ProjectMarquee, SectionHeading, SkillItem, ExperienceCard,
 
 - Fixe en haut, 72 px, fond translucide + flou, bordure basse.
 - À gauche : **symbole du logo** (PNG fourni, recadré de ses marges transparentes), puis **logotype Maxlware** (PNG blanc inversé en `#161616`).
-- À droite : `Accueil`, `Projets`, `Freelance`, `Statuts`, `Statistiques`, `Playground`, `Jobs`, `Légal`, puis le bouton de thème.
+- À droite : `Accueil`, `Projets`, `News`, `Freelance`, `Statuts`, `Statistiques`, `Playground`, `Jobs`, `Légal`, puis le bouton de thème.
 - Menu limité à la largeur de **5 liens au maximum**. Sur ordinateur et tablette, des flèches gauche et droite apparaissent selon les liens cachés, et le lien actif est recentré.
 - Page active : pastille arrondie avec contour encre.
 - Mobile (≤ 1000 px) : bouton Papicons `menu`, panneau plein écran, fermeture par `cross`, touche Échap et clic sur un lien.
@@ -216,6 +227,8 @@ Header, Footer, Hero, ProjectMarquee, SectionHeading, SkillItem, ExperienceCard,
 ---
 
 ## 5. Accueil `/`
+
+- **Bandeau d’annonce** en haut de page, sous le header : « Ouverture de mon nouveau portfolio ! », un texte court et un lien vers `/news`.
 
 ### 5.1 Héro
 
@@ -283,7 +296,7 @@ Le brief demande une séparation **professionnelle / non professionnelle**. Prop
   - « Open Source » → dépôt GitHub du projet
   - « MIT » → fichier `LICENSE` du dépôt
 - J'ai corrigé « à été » en « a été » et « license » en « licence ». Si tu veux la phrase exacte d'origine, dis-le.
-- Aucune image, aucune mention de build : le footer reste le texte demandé.
+- Une bannière Maxlware est affichée sous la phrase : `footer-black.png` en mode clair, `footer-white.png` en mode sombre. Aucune mention de build dans le footer.
 
 ---
 
@@ -295,7 +308,16 @@ Le brief demande une séparation **professionnelle / non professionnelle**. Prop
 - Projets : LexiARC, maxlware.com, Zyntra.
 - **Descriptions** : l'annexe 1.5 donne une ligne par projet. J'écris les 5 lignes de chaque description, puis tu valides ou corriges. Je n'invente aucune fonctionnalité.
 - **Années** : encore manquantes. Sans réponse au moment du build, la pastille affiche « Année à confirmer ».
-- Aucun lien externe pour l'instant, car tu n'en as pas fourni.
+- Chaque projet a un lien GitHub ouvert dans un nouvel onglet : `MoeWorth/Zyntra`, `maxlware-fr/LexiARC` et `maxlware-fr/maxlware.com`.
+
+---
+
+## 7bis. News `/news` et `/news/:slug`
+
+- **News** : page `/news` avec la liste des articles (catégorie, date, titre, résumé, lien « Lire l’article »).
+- **Article** : `/news/:slug` affiche l’article avec titre, date, temps de lecture, chapô, sections, listes, encadré et vidéos.
+- **Premier article** : « MTR PCC, devenir régulateur sera sur Minecraft ! » (26/12/2026), sur l’addon Fabric MTR PCC de Moeworth Studios et Maxlware.
+- **Vidéos** : deux captures de jeu compressées pour le web (`news-mtr-pcc-1.mp4`, `news-mtr-pcc-2.mp4`) avec un lecteur maison : lecture, barre de progression, son et plein écran, sans les contrôles du navigateur.
 
 ---
 
@@ -307,7 +329,7 @@ Le brief demande une séparation **professionnelle / non professionnelle**. Prop
 
 | Document | Route | Contenu |
 | --- | --- | --- |
-| Version du site | `/legal/version` | Maxlware XVZ, version 1.0.0, build AB3, tableau des canaux (production / test / beta) avec le canal actif |
+| Version du site | `/legal/version` | Maxlware XVZ, version 1.0.0, build AB4, tableau des canaux (production / test / beta) avec le canal actif |
 | Mentions légales | `/legal/mentions` | Éditeur, responsable de publication, hébergement (OVHcloud), propriété intellectuelle et données personnelles |
 | Licence du site et des librairies | `/legal/licence` | Site sous MIT + tableau des librairies (React, React Router, Vite, Papicons, Leaflet, Syne) avec licence et lien |
 | Conditions d'utilisation | `/legal/conditions` | Objet, accès, propriété intellectuelle, liens externes, responsabilité, droit applicable |
@@ -334,6 +356,7 @@ Le brief demande une séparation **professionnelle / non professionnelle**. Prop
 | `src/data/freelance.js` | Étapes, livraisons, offres, points importants et questions du questionnaire étape par étape |
 | `src/data/stats.js` | Résumé, visites par mois, pages les plus visitées, clics par élément, appareils et exports CSV/JSON indicatifs |
 | `src/data/jobs.js` | Équipes (chaîne YouTube, Développement, Moeworth Studios, MTN) et offres, aucune disponible |
+| `src/data/news.js` | Articles de la page News : titre, date, résumé, sections et vidéos |
 
 Textes de l'annexe 1.1 à 1.4 repris mot pour mot, sauf corrections d'orthographe signalées.
 Annexe 1.5 : descriptions de 5 lignes rédigées par moi, à valider.
@@ -343,9 +366,9 @@ Annexe 1.5 : descriptions de 5 lignes rédigées par moi, à valider.
 ## 10. Version, build, canaux
 
 - Version : **1.0.0**, affichée sur `/legal/version`.
-- Build : **AB3**. Chaque modification incrémente : AB4, …
+- Build : **AB4**. Chaque modification incrémente : AB5, …
 - Canaux : `production`, `test`, `beta`. Le site public sera `production`. Le canal actif est défini dans `site.js` et affiché en pastille.
-- Attribut `data-build="AB3"` sur la racine du document.
+- Attribut `data-build="AB4"` sur la racine du document.
 
 ---
 
@@ -390,7 +413,7 @@ Aucun poster à fournir : un dégradé s'affiche avant le chargement de la vidé
 ## 15. Référencement
 
 - `lang="fr"`, titre et description uniques par page.
-- Titres : `Accueil — Maxlware XVZ`, `Projets — Maxlware XVZ`, `Freelance — Maxlware XVZ`, `Statuts — Maxlware XVZ`, `Statistiques — Maxlware XVZ`, `Playground — Maxlware XVZ`, `Jobs — Maxlware XVZ`, `Informations légales — Maxlware XVZ`, `Erreur 404 — Maxlware XVZ`.
+- Titres : `Accueil — Maxlware XVZ`, `Projets — Maxlware XVZ`, `News — Maxlware XVZ`, `Article — Maxlware XVZ`, `Freelance — Maxlware XVZ`, `Statuts — Maxlware XVZ`, `Statistiques — Maxlware XVZ`, `Playground — Maxlware XVZ`, `Jobs — Maxlware XVZ`, `Informations légales — Maxlware XVZ`, `Erreur 404 — Maxlware XVZ`.
 - `theme-color` clair, Open Graph. Image de partage fournie par toi (facultative).
 - Favicon : redimensionnement du logo fourni en 512 × 512, aucune création.
 
@@ -407,7 +430,7 @@ Aucun poster à fournir : un dégradé s'affiche avant le chargement de la vidé
 ├─ public/
 │  ├─ images/        (tous les PNG)
 │  ├─ fonts/         (Syne latin + licence OFL)
-│  ├─ video/         (hero.mp4)
+│  ├─ video/         (hero.mp4, news-mtr-pcc-1.mp4, news-mtr-pcc-2.mp4)
 │  ├─ sounds/        (uber-eats-new-order.mp3, steam-achievement.mp3)
 │  └─ _redirects     (routes profondes sur hébergement statique)
 └─ src/
@@ -416,11 +439,11 @@ Aucun poster à fournir : un dégradé s'affiche avant le chargement de la vidé
    ├─ styles/        tokens.css, app.css
    ├─ components/    Header, Footer, Hero, ProjectMarquee, SectionHeading, Skills,
    │                 Experiences, ContactBand, LegalRow, LegalArticle, SmartImage, PageMeta,
-   │                 BriefForm, StatusBadge, StatusMap, BarChart, Toast
-   ├─ pages/         Home, Projects, Freelance, Status, Stats, Playground, Jobs, NotFound, Legal, LegalDocument
+   │                 BriefForm, StatusBadge, StatusMap, BarChart, Toast, VideoPlayer
+   ├─ pages/         Home, Projects, News, NewsArticle, Freelance, Status, Stats, Playground, Jobs, NotFound, Legal, LegalDocument
    ├─ utils/         clipboard.js, download.js, format.js
    └─ data/          site.js, projects.js, skills.js, experiences.js, legal.js, freelance.js,
-                     status.js, stats.js, jobs.js
+                     status.js, stats.js, jobs.js, news.js
 ```
 
 Routes inconnues : page 404 personnalisée.
@@ -442,6 +465,7 @@ Routes inconnues : page 404 personnalisée.
 - [x] **M10 — Ajustements et secret** : retour en haut sur Freelance, nouvelle 404, mentions légales complètes, secret « New Order » et succès Steam, build AB1.
 - [x] **M11 — Succès Steam et son** : notification façon ancien popup Steam, son Uber Eats à 10 secondes, build AB2.
 - [x] **M12 — Build AB3** : incrément du build, sans autre modification.
+- [x] **M13 — News, logos et bannières** : footer avec bannière, logos OVHcloud et ÉcoleDirecte Plus, liens GitHub des projets, bandeau d’accueil, page News avec l’article MTR PCC et deux vidéos, build AB4.
 
 Chaque étape se termine par un build qui passe.
 

@@ -1,3 +1,4 @@
+import { Code, ExternalLink } from '@getpapillon/papicons';
 import PageMeta from '../components/PageMeta.jsx';
 import SmartImage from '../components/SmartImage.jsx';
 import { projects } from '../data/projects.js';
@@ -35,6 +36,19 @@ export default function Projects() {
                     <span className="pill">{project.year}</span>
                   </div>
                   <p>{project.description}</p>
+                  {project.github && (
+                    <a
+                      className="project__github"
+                      href={project.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Voir le projet ${project.name} sur GitHub (nouvel onglet)`}
+                    >
+                      <Code size={16} aria-hidden="true" />
+                      Voir sur GitHub
+                      <ExternalLink size={14} aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
                 <span className="project__index" aria-hidden="true">
                   {String(index + 1).padStart(2, '0')}

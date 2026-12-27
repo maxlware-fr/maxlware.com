@@ -16,6 +16,25 @@ export default function Footer() {
           </a>
           .
         </p>
+        <div className="site-footer__banner">
+          <img
+            className="site-footer__logo site-footer__logo--light"
+            src="/images/footer-black.png"
+            alt="Maxlware"
+            width="1115"
+            height="102"
+            loading="lazy"
+          />
+          <img
+            className="site-footer__logo site-footer__logo--dark"
+            src="/images/footer-white.png"
+            alt=""
+            aria-hidden="true"
+            width="1115"
+            height="102"
+            loading="lazy"
+          />
+        </div>
       </div>
     </footer>
   );
